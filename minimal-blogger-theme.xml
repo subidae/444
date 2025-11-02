@@ -1,0 +1,792 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='minimal-theme.xml' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+  <head>
+    <meta content='width=device-width, initial-scale=1' name='viewport'/>
+    <title><data:view.title.escaped/></title>
+    <b:include data='blog' name='all-head-content'/>
+
+    <b:skin version='1.0.0'><![CDATA[
+/*! normalize.css v8.0.0 | MIT License | github.com/necolas/normalize.css */
+html{line-height:1.15;-webkit-text-size-adjust:100%}body{margin:0}h1{font-size:2em;margin:.67em 0}hr{box-sizing:content-box;height:0;overflow:visible}pre{font-family:monospace,monospace;font-size:1em}a{background-color:transparent}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}b,strong{font-weight:bolder}code,kbd,samp{font-family:monospace,monospace;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-0.25em}sup{top:-0.5em}img{border-style:none}button,input,optgroup,select,textarea{font-family:inherit;font-size:100%;line-height:1.15;margin:0}button,input{overflow:visible}button,select{text-transform:none}button,[type="button"],[type="reset"],[type="submit"]{-webkit-appearance:button}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner{border-style:none;padding:0}fieldset{padding:.35em .75em .625em}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal}progress{vertical-align:baseline}textarea{overflow:auto}[type="checkbox"],[type="radio"]{box-sizing:border-box;padding:0}[type="number"]::-webkit-inner-spin-button,[type="number"]::-webkit-outer-spin-button{height:auto}[type="search"]{-webkit-appearance:textfield;outline-offset:-2px}[type="search"]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}details{display:block}summary{display:list-item}template{display:none}[hidden]{display:none}
+
+/*
+Minimal Blogger Theme - 미니멀 블로거 테마
+Version: 1.0.0
+Colors: 흑백/회색조만 사용
+*/
+
+/* 색상 변수 */
+:root {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #eeeeee;
+  --color-gray-300: #e0e0e0;
+  --color-gray-400: #bdbdbd;
+  --color-gray-500: #9e9e9e;
+  --color-gray-600: #757575;
+  --color-gray-700: #616161;
+  --color-gray-800: #424242;
+  --color-gray-900: #212121;
+}
+
+/* 기본 스타일 */
+body {
+  background-color: var(--color-white);
+  color: var(--color-gray-900);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-gray-900);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-gray-600);
+}
+
+/* 컨테이너 */
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* 헤더 */
+.Header h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+  margin: 40px 0 10px;
+  color: var(--color-black);
+  text-align: center;
+}
+
+.Header h1 a,
+.Header h1 a:hover,
+.Header h1 a:visited {
+  color: var(--color-black);
+}
+
+.Header p {
+  color: var(--color-gray-600);
+  text-align: center;
+  margin: 0 0 40px;
+  font-size: 1em;
+}
+
+/* 메인 콘텐츠 */
+.centered-bottom {
+  margin-top: 40px;
+}
+
+/* 게시물 컨테이너 */
+.Blog .blog-posts .post-outer-container {
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-300);
+  border-radius: 8px;
+  padding: 40px;
+  margin-bottom: 40px;
+  transition: box-shadow 0.3s ease;
+}
+
+.Blog .blog-posts .post-outer-container:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 게시물 제목 */
+.post-title {
+  font-size: 1.8em;
+  font-weight: 600;
+  margin: 0 0 20px;
+  line-height: 1.3;
+}
+
+.post-title a {
+  color: var(--color-black);
+}
+
+.post-title a:hover {
+  color: var(--color-gray-700);
+}
+
+/* 게시물 메타 정보 */
+.post-header,
+.post-footer {
+  color: var(--color-gray-600);
+  font-size: 0.9em;
+  margin: 10px 0;
+}
+
+.byline {
+  margin-right: 15px;
+  display: inline-block;
+}
+
+/* 게시물 본문 */
+.post-body {
+  color: var(--color-gray-900);
+  font-size: 1.05em;
+  line-height: 1.8;
+  margin: 30px 0;
+}
+
+.post-body h2 {
+  font-size: 1.6em;
+  font-weight: 600;
+  margin: 30px 0 15px;
+  color: var(--color-black);
+  border-bottom: 2px solid var(--color-gray-300);
+  padding-bottom: 10px;
+}
+
+.post-body h3 {
+  font-size: 1.3em;
+  font-weight: 600;
+  margin: 25px 0 12px;
+  color: var(--color-gray-900);
+}
+
+.post-body h4 {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin: 20px 0 10px;
+  color: var(--color-gray-800);
+}
+
+.post-body p {
+  margin: 15px 0;
+}
+
+.post-body img {
+  display: block;
+  margin: 30px auto;
+  border-radius: 4px;
+}
+
+.post-body blockquote {
+  border-left: 4px solid var(--color-gray-400);
+  color: var(--color-gray-700);
+  font-style: italic;
+  margin: 25px 0;
+  padding: 15px 25px;
+  background: var(--color-gray-100);
+}
+
+.post-body code {
+  background: var(--color-gray-100);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+.post-body pre {
+  background: var(--color-gray-100);
+  padding: 20px;
+  border-radius: 4px;
+  overflow-x: auto;
+  border: 1px solid var(--color-gray-300);
+}
+
+/* 더 읽기 버튼 */
+.jump-link {
+  display: inline-block;
+  margin-top: 20px;
+}
+
+.jump-link a {
+  display: inline-block;
+  padding: 10px 25px;
+  background: var(--color-gray-900);
+  color: var(--color-white);
+  border-radius: 4px;
+  font-size: 0.95em;
+  transition: background 0.3s ease;
+}
+
+.jump-link a:hover {
+  background: var(--color-gray-700);
+  color: var(--color-white);
+}
+
+/* 페이지 네비게이션 */
+.blog-pager {
+  text-align: center;
+  margin: 40px 0;
+  padding: 20px 0;
+}
+
+.blog-pager a {
+  display: inline-block;
+  padding: 12px 30px;
+  background: var(--color-gray-900);
+  color: var(--color-white);
+  border-radius: 4px;
+  margin: 0 5px;
+  transition: background 0.3s ease;
+}
+
+.blog-pager a:hover {
+  background: var(--color-gray-700);
+}
+
+/* 댓글 섹션 */
+#comments {
+  border-top: 2px solid var(--color-gray-300);
+  margin-top: 60px;
+  padding-top: 40px;
+}
+
+#comments h3 {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: var(--color-black);
+}
+
+.comment {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.comment-block {
+  margin-left: 60px;
+}
+
+.comment-author {
+  font-weight: 600;
+  color: var(--color-gray-900);
+  margin-bottom: 8px;
+}
+
+.comment-body {
+  color: var(--color-gray-800);
+  line-height: 1.6;
+}
+
+.comment-timestamp {
+  color: var(--color-gray-600);
+  font-size: 0.85em;
+  margin-top: 10px;
+}
+
+/* 푸터 */
+.footer {
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 60px;
+  border-top: 1px solid var(--color-gray-300);
+  color: var(--color-gray-600);
+  font-size: 0.9em;
+}
+
+.Attribution {
+  color: var(--color-gray-500);
+}
+
+.Attribution a {
+  color: var(--color-gray-600);
+}
+
+.Attribution a:hover {
+  color: var(--color-gray-900);
+}
+
+/* 반응형 디자인 */
+@media screen and (max-width: 768px) {
+  .page {
+    padding: 15px;
+  }
+
+  .Header h1 {
+    font-size: 2em;
+    margin: 30px 0 10px;
+  }
+
+  .Blog .blog-posts .post-outer-container {
+    padding: 25px;
+    margin-bottom: 30px;
+  }
+
+  .post-title {
+    font-size: 1.5em;
+  }
+
+  .post-body {
+    font-size: 1em;
+  }
+
+  .post-body h2 {
+    font-size: 1.4em;
+  }
+
+  .post-body h3 {
+    font-size: 1.2em;
+  }
+
+  .comment-block {
+    margin-left: 40px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .Header h1 {
+    font-size: 1.7em;
+  }
+
+  .post-title {
+    font-size: 1.3em;
+  }
+
+  .Blog .blog-posts .post-outer-container {
+    padding: 20px;
+  }
+
+  .jump-link a,
+  .blog-pager a {
+    padding: 10px 20px;
+    font-size: 0.9em;
+  }
+}
+
+/* 유틸리티 클래스 */
+.hidden {
+  display: none;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* 사이드바 (미니멀 버전) */
+.sidebar-container {
+  background: var(--color-gray-100);
+  padding: 30px;
+  margin-top: 40px;
+  border-radius: 8px;
+}
+
+.sidebar-container .widget {
+  margin-bottom: 30px;
+}
+
+.sidebar-container .widget .title {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--color-black);
+}
+
+.sidebar-container .widget ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-container .widget li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-gray-300);
+}
+
+.sidebar-container .widget li:last-child {
+  border-bottom: none;
+}
+
+.sidebar-container .widget a {
+  color: var(--color-gray-800);
+  transition: color 0.3s ease;
+}
+
+.sidebar-container .widget a:hover {
+  color: var(--color-black);
+}
+
+/* 라벨/태그 */
+.Label li {
+  display: inline-block;
+  margin: 5px;
+}
+
+.Label li a {
+  display: inline-block;
+  padding: 6px 15px;
+  background: var(--color-gray-200);
+  border: 1px solid var(--color-gray-300);
+  border-radius: 20px;
+  font-size: 0.9em;
+  transition: all 0.3s ease;
+}
+
+.Label li a:hover {
+  background: var(--color-gray-900);
+  color: var(--color-white);
+  border-color: var(--color-gray-900);
+}
+
+/* 검색 */
+.search-input input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-gray-300);
+  border-radius: 4px;
+  font-size: 1em;
+  background: var(--color-white);
+  color: var(--color-gray-900);
+}
+
+.search-input input:focus {
+  outline: none;
+  border-color: var(--color-gray-600);
+}
+
+/* 프로필 */
+.Profile .profile-img {
+  border-radius: 50%;
+  border: 2px solid var(--color-gray-300);
+}
+
+.Profile .profile-link {
+  color: var(--color-gray-800);
+}
+
+.Profile .profile-textblock {
+  color: var(--color-gray-700);
+  line-height: 1.6;
+}
+
+/* 인기 게시물 */
+.PopularPosts {
+  background: var(--color-gray-100);
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.PopularPosts .post-title a {
+  color: var(--color-gray-900);
+  font-weight: 600;
+}
+
+.PopularPosts .post-title a:hover {
+  color: var(--color-gray-700);
+}
+
+.PopularPosts .byline {
+  color: var(--color-gray-600);
+}
+
+/* 아카이브 */
+.BlogArchive ul {
+  list-style: none;
+}
+
+.BlogArchive li {
+  padding: 5px 0;
+}
+
+.BlogArchive a {
+  color: var(--color-gray-800);
+}
+
+.BlogArchive a:hover {
+  color: var(--color-black);
+}
+
+]]></b:skin>
+
+    <b:if cond='(data:widgets.AdSense.first or data:blog.adsenseClientId) and not data:blog.adsenseAutoAds'>
+      <script async='async' src='//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'/>
+    </b:if>
+    <b:include data='blog' name='google-analytics'/>
+
+  </head>
+
+  <body>
+    <b:class cond='data:view.isPreview' name='preview'/>
+    <b:class cond='data:view.isSingleItem' name='item-view'/>
+
+    <b:include name='skipNavigation'/>
+
+    <div class='page'>
+      <div class='page_body'>
+        <div class='centered'>
+
+          <!-- 헤더 -->
+          <div class='centered-top'>
+            <b:section class='header' id='header' maxwidgets='1' name='Header' showaddelement='no'>
+              <b:widget id='Header1' locked='true' title='블로그 제목 (Header)' type='Header' version='2' visible='true'>
+                <b:widget-settings>
+                  <b:widget-setting name='displayUrl'/>
+                  <b:widget-setting name='displayHeight'>0</b:widget-setting>
+                  <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+                  <b:widget-setting name='useImage'>false</b:widget-setting>
+                  <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+                  <b:widget-setting name='imagePlacement'>REPLACE</b:widget-setting>
+                  <b:widget-setting name='displayWidth'>0</b:widget-setting>
+                </b:widget-settings>
+                <b:includable id='main'>
+  <div class='header-widget'>
+    <b:if cond='data:this.imagePlacement in {&quot;REPLACE&quot;, &quot;BEFORE_DESCRIPTION&quot;}'>
+      <b:include name='image'/>
+    </b:if>
+    <b:include name='title'/>
+    <b:if cond='data:this.imagePlacement == &quot;BEHIND&quot;'>
+      <b:include name='image'/>
+    </b:if>
+    <b:include name='description'/>
+  </div>
+</b:includable>
+                <b:includable id='description'>
+  <b:if cond='data:this.description != &quot;&quot;'>
+    <p expr:id='data:widget.instanceId + &quot;_description&quot;'><data:this.description/></p>
+  </b:if>
+</b:includable>
+                <b:includable id='image'>
+  <b:if cond='data:this.image'>
+    <a expr:href='data:blog.homepageUrl'>
+      <img expr:alt='data:this.title ?: data:messages.title' expr:data-height='data:this.image.height' expr:data-width='data:this.image.width' expr:id='data:widget.instanceId + &quot;_headerimg&quot;' expr:src='data:this.image'/>
+    </a>
+  </b:if>
+</b:includable>
+                <b:includable id='title'>
+  <div class='header-title'>
+    <b:tag cond='data:view.isHomepage' expr:id='data:widget.instanceId + &quot;_title&quot;' name='h1'>
+      <b:tag cond='not data:view.isHomepage' expr:id='data:widget.instanceId + &quot;_title&quot;' name='p'>
+        <a expr:href='data:blog.homepageUrl'><data:this.title/></a>
+      </b:tag>
+    </b:tag>
+  </div>
+</b:includable>
+              </b:widget>
+            </b:section>
+          </div>
+
+          <!-- 메인 콘텐츠 -->
+          <main class='centered-bottom' id='main' role='main' tabindex='-1'>
+            <b:if cond='data:view.isMultipleItems'>
+              <h2 class='main-heading' style='position: absolute; clip: rect(1px,1px,1px,1px); padding: 0; border: 0; height: 1px; width: 1px; overflow: hidden;'><data:messages.posts/></h2>
+            </b:if>
+
+            <b:section class='main' id='page_body' name='Page Body' showaddelement='false'>
+              <b:widget id='Blog1' locked='true' title='블로그 게시물' type='Blog' version='2' visible='true'>
+                <b:widget-settings>
+                  <b:widget-setting name='commentLabel'>comments</b:widget-setting>
+                  <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+                  <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+                  <b:widget-setting name='showDateHeader'>true</b:widget-setting>
+                  <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+                  <b:widget-setting name='showAuthor'>true</b:widget-setting>
+                  <b:widget-setting name='showLabels'>true</b:widget-setting>
+                </b:widget-settings>
+                <b:includable id='main'>
+  <b:if cond='data:posts.empty'>
+    <div class='no-posts-message'><data:messages.noPosts/></div>
+  </b:if>
+  <div class='blog-posts' role='feed'>
+    <b:loop values='data:posts' var='post'>
+      <article class='post-outer-container'>
+        <div class='post-outer'>
+          <b:include data='post' name='post'/>
+        </div>
+        <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+      </article>
+    </b:loop>
+  </div>
+  <b:include name='postPagination'/>
+</b:includable>
+                <b:includable id='post' var='post'>
+  <div class='post'>
+    <b:include data='post' name='postTitle'/>
+    <b:include data='post' name='postHeader'/>
+    <b:if cond='data:view.isSingleItem'>
+      <b:include data='post' name='postBody'/>
+    <b:else/>
+      <b:include data='post' name='postBodySnippet'/>
+      <b:include data='post' name='postJumpLink'/>
+    </b:if>
+    <b:include data='post' name='postFooter'/>
+  </div>
+</b:includable>
+                <b:includable id='postTitle' var='post'>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h1 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h1>
+  </b:if>
+</b:includable>
+                <b:includable id='postHeader' var='post'>
+  <div class='post-header'>
+    <b:if cond='data:view.isSingleItem and data:post.author'>
+      <span class='byline post-author'>작성자: <data:post.author.name/></span>
+    </b:if>
+    <b:if cond='not data:view.isPage'>
+      <span class='byline post-timestamp'><data:post.date/></span>
+    </b:if>
+  </div>
+</b:includable>
+                <b:includable id='postBody' var='post'>
+  <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+                <b:includable id='postBodySnippet' var='post'>
+  <div class='post-body entry-content' expr:id='&quot;post-snippet-&quot; + data:post.id'>
+    <b:if cond='data:post.snippet'>
+      <data:post.snippet/>
+    <b:else/>
+      <data:post.body/>
+    </b:if>
+  </div>
+</b:includable>
+                <b:includable id='postJumpLink' var='post'>
+  <b:if cond='data:post.hasJumpLink or not data:view.isSingleItem'>
+    <div class='jump-link'>
+      <a expr:href='data:post.url' expr:title='data:post.title'>더 읽기...</a>
+    </div>
+  </b:if>
+</b:includable>
+                <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:if cond='data:post.labels'>
+      <span class='byline post-labels'>
+        태그:
+        <b:loop values='data:post.labels' var='label'>
+          <a expr:href='data:label.url' rel='tag'><data:label.name/></a><b:if cond='not data:label.isLast'>, </b:if>
+        </b:loop>
+      </span>
+    </b:if>
+    <b:if cond='data:post.allowComments and not data:view.isSingleItem'>
+      <span class='byline post-comment-link'>
+        <a expr:href='data:post.commentsUrl'>댓글 (<data:post.numberOfComments/>)</a>
+      </span>
+    </b:if>
+  </div>
+</b:includable>
+                <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.allowComments'>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+                <b:includable id='comments' var='post'>
+  <section class='comments' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+      <h3 class='title'>댓글</h3>
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+      </div>
+      <div class='footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:include data='post' name='commentForm'/>
+        </b:if>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+                <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+                <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <a expr:href='data:comment.authorUrl'><data:comment.author/></a>
+        <b:else/>
+          <data:comment.author/>
+        </b:if>
+      </div>
+      <div class='comment-body'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-timestamp'>
+        <a expr:href='data:comment.url' title='comment permalink'>
+          <data:comment.timestamp/>
+        </a>
+      </div>
+    </div>
+  </div>
+</b:includable>
+                <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'>댓글 남기기</h4>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' frameborder='0' height='90px' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+                <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+                <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:if cond='data:olderPageUrl'>
+      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:title='data:messages.morePosts'>이전 게시물</a>
+    </b:if>
+    <b:if cond='data:newerPageUrl'>
+      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:title='data:messages.morePosts'>다음 게시물</a>
+    </b:if>
+    <b:if cond='data:view.url != data:blog.homepageUrl'>
+      <a class='home-link' expr:href='data:blog.homepageUrl'>홈</a>
+    </b:if>
+  </div>
+</b:includable>
+              </b:widget>
+            </b:section>
+          </main>
+
+          <!-- 푸터 -->
+          <div class='footer'>
+            <b:section class='footer' id='footer' maxwidgets='1' name='Footer' showaddelement='no'>
+              <b:widget id='Attribution1' locked='true' title='' type='Attribution' version='2' visible='true'>
+                <b:widget-settings>
+                  <b:widget-setting name='copyright'/>
+                </b:widget-settings>
+                <b:includable id='main'>
+  <div class='widget-content'>
+    <div class='blogger'>
+      <a expr:href='data:bloggerUrl' rel='nofollow'>
+        <data:messages.poweredByBlogger/>
+      </a>
+    </div>
+    <b:if cond='data:this.copyright'>
+      <div class='copyright'>
+        <data:this.copyright/>
+      </div>
+    </b:if>
+  </div>
+</b:includable>
+              </b:widget>
+            </b:section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
